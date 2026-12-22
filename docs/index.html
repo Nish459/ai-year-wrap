@@ -47,6 +47,7 @@ button:disabled{opacity:.35;cursor:default}
 #nav div{display:flex;gap:8px}
 .last .art img{max-width:100%;max-height:100%;min-height:0;border-radius:14px;display:block}
 .last .art{min-height:0;height:100%}
+.ex .art img{pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .on .spin{animation:sp 24s linear infinite}.on .bob{animation:bob 1.8s ease-in-out infinite alternate}.on .press{animation:press .9s ease-in infinite}.on .walk{animation:walk 2.6s ease-in-out infinite alternate}.on .pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.5) both}.on .draw{stroke-dasharray:1;animation:dr 4s ease-out both}.on .rise{animation:rise 1.6s ease-out both}
 svg *{transform-box:fill-box;transform-origin:center}
 @keyframes sp{to{transform:rotate(360deg)}}@keyframes bob{to{transform:translateY(-14px) rotate(4deg)}}@keyframes press{0%,60%,100%{transform:none}75%{transform:translateY(22px)}}@keyframes walk{from{transform:translateX(-22px) rotate(-5deg)}to{transform:translateX(22px) rotate(5deg)}}@keyframes pop{from{transform:scale(0)}}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes rise{from{transform:translateY(120px)}}
@@ -170,9 +171,9 @@ async function render(){
  list=CARDS.filter(c=>W.cards[c.k]);idx=0;t=0;
  $('who').textContent=(W.name?W.name+'’s ':'My ')+YEAR+' AI wrap';
  $('bars').innerHTML='<i><b></b></i>'.repeat(list.length+1);
- $('reel').innerHTML=list.map(c=>{const[a,b]=W.cards[c.k];return`<section class="s" style="--bg:${c.bg};--fg:${c.fg}"><div class="art"><svg viewBox="0 0 400 400" aria-hidden="true">${c.art}</svg></div><div class="t"><h3>${c.l}</h3><h2 class="${a.length>60?'l':a.length>28?'m':''}">${esc(a)}</h2>${b?`<p>${esc(b)}</p>`:''}</div></section>`}).join('')+`<section class="s last" style="--bg:#ffb8d2;--fg:#1d1230"><div class="art"><img id="pic" alt="Summary card of this wrap"></div><div class="t"><h2 class="m">That was the year</h2><p id="how">Press and hold the picture, or right-click it, to save and post it.</p><p><button id="save" hidden>Save picture</button></p></div></section>`;
+ $('reel').innerHTML=list.map(c=>{const[a,b]=W.cards[c.k];return`<section class="s" style="--bg:${c.bg};--fg:${c.fg}"><div class="art"><svg viewBox="0 0 400 400" aria-hidden="true">${c.art}</svg></div><div class="t"><h3>${c.l}</h3><h2 class="${a.length>60?'l':a.length>28?'m':''}">${esc(a)}</h2>${b?`<p>${esc(b)}</p>`:''}</div></section>`}).join('')+`<section class="s last${W===EX?' ex':''}" style="--bg:#ffb8d2;--fg:#1d1230"><div class="art"><img id="pic" alt="Summary card of this wrap"></div><div class="t"><h2 class="m">That was the year</h2><p id="how">${W===EX?'Now it’s your turn. What did your year with Claude look like?':'Press and hold the picture, or right-click it, to save and post it.'}</p><p>${W===EX?'<button id="turn">Make my wrap</button>':''}<button id="save" hidden>Save picture</button></p></div></section>`;
  $('reel').scrollLeft=0;mark();
- const w=W,cv=await poster(w);if(w!==W)return;cvs=cv;$('pic').src=cv.toDataURL('image/png');$('save').hidden=!dl}
+ const w=W,cv=await poster(w);if(w!==W)return;cvs=cv;$('pic').src=cv.toDataURL('image/png');$('save').hidden=W===EX||!dl}
 function mark(){[...$('reel').children].forEach((s,i)=>s.classList.toggle('on',i===idx));$('top').style.setProperty('--fg',getComputedStyle($('reel').children[idx]).color);$('prev').disabled=!idx;$('next').textContent=idx===list.length?'Replay':'Next';paint()}
 function paint(){[...$('bars').children].forEach((b,i)=>b.firstChild.style.transform=`scaleX(${i<idx?1:i>idx?0:playing&&idx<list.length?t:1})`)}
 function go(i){i=Math.max(0,Math.min(list.length,i));t=0;$('reel').scrollTo({left:i*$('reel').clientWidth,behavior:still?'auto':'smooth'})}
@@ -187,6 +188,7 @@ addEventListener('keydown',e=>{if($('dlg').open)return;if(e.key==='ArrowRight'){
 $('prev').onclick=()=>go(idx-1);$('next').onclick=fwd;$('play').onclick=()=>setPlay(!playing);
 const step=n=>{$('step1').hidden=n!==1;$('step2').hidden=n!==2;$('dlg').scrollTop=0};
 $('make').onclick=()=>{step(1);$('dlg').showModal()};
+$('reel').addEventListener('click',e=>{if(e.target.id==='turn')$('make').click()});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('dlg').close());
 $('prompt').value=PROMPT;$('open').href='https://claude.ai/new?q='+encodeURIComponent(PROMPT);
 const copy=async()=>{try{await navigator.clipboard.writeText(PROMPT);$('msg').textContent='Prompt copied. Paste it into Claude if it isn’t already there, then bring the answer back here.'}catch{$('prompt').closest('details').open=true;$('prompt').select();$('msg').textContent='Copying was blocked. The prompt is selected below, so copy it yourself.'}};
