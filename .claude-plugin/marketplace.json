@@ -1,0 +1,12 @@
+{
+  "name": "kanisha-ai-wrap",
+  "description": "A year in review of how you built things with Claude",
+  "owner": { "name": "Kanisha" },
+  "plugins": [
+    {
+      "name": "ai-wrap",
+      "source": "./plugins/ai-wrap",
+      "description": "Turn your year of Claude chats into a tap-through story you can share"
+    }
+  ]
+}

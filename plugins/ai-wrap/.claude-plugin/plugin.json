@@ -1,0 +1,7 @@
+{
+  "name": "ai-wrap",
+  "version": "1.0.0",
+  "description": "Turn your year of Claude chats into a tap-through story you can share",
+  "author": { "name": "Kanisha" },
+  "license": "MIT"
+}

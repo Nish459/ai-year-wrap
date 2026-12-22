@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI wrap</title>
+<meta name="claude:search" content="A tap-through year in review of work with Claude, in full-screen story cards with bold flat colours and moving illustrations. Cards can be edited, and the last one is a picture to save.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@125,800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--d:Anybody,"Arial Black",sans-serif;--b:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:17px/1.5 var(--b);background:#2b1055;color:#1d1230;overflow:hidden}
+h1,h2,h3{font-family:var(--d);font-stretch:125%;font-weight:800;line-height:1.06;margin:0;text-wrap:balance;overflow-wrap:break-word}
+p{margin:0}
+button,.btn{font:600 16px var(--b);min-height:46px;padding:10px 20px;border:0;border-radius:99px;background:#1d1230;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #1d1230}
+button:disabled{opacity:.35;cursor:default}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100%;position:relative}
+#top{position:absolute;z-index:2;inset:0 0 auto;padding:12px 16px;color:var(--fg,#fff)}
+#bars{display:flex;gap:5px}
+#bars i{flex:1;height:5px;border-radius:9px;background:color-mix(in srgb,currentColor 28%,transparent);overflow:hidden}
+#bars b{display:block;height:100%;background:currentColor;transform-origin:left;transform:scaleX(0)}
+#row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+#row strong{font-size:16px}
+#play{background:none;color:inherit;padding:8px 4px}
+#reel{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#reel::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--bg);color:var(--fg);padding:84px max(6vw,20px) 96px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:20px;overflow:hidden}
+.art{display:grid;place-items:center;min-height:0;position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.t h2{font-size:clamp(30px,6.4vw,64px)}
+.t h2.m{font-size:clamp(26px,4.8vw,48px)}
+.t h2.l{font-size:clamp(22px,3.6vw,36px)}
+.t h3{font:600 18px var(--b);margin-bottom:10px}
+.t p{margin-top:14px;max-width:54ch;font-size:clamp(16px,1.6vw,20px)}
+.on .t>*{animation:up .6s cubic-bezier(.2,.9,.3,1.2) both}.on .t>:nth-child(2){animation-delay:.12s}.on .t>:nth-child(3){animation-delay:.3s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:860px){.s{grid-template:minmax(0,1fr)/1fr 1fr;align-items:center;gap:5vw}.art{height:100%}.t{order:-1}}
+#nav{position:absolute;z-index:2;inset:auto 0 0;padding:16px max(16px,3vw) 20px;display:flex;justify-content:space-between;gap:8px}
+#nav div{display:flex;gap:8px}
+.last .art img{max-width:100%;max-height:100%;min-height:0;border-radius:14px;display:block}
+.last .art{min-height:0;height:100%}
+.on .spin{animation:sp 24s linear infinite}.on .bob{animation:bob 1.8s ease-in-out infinite alternate}.on .press{animation:press .9s ease-in infinite}.on .walk{animation:walk 2.6s ease-in-out infinite alternate}.on .pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.5) both}.on .draw{stroke-dasharray:1;animation:dr 4s ease-out both}.on .rise{animation:rise 1.6s ease-out both}
+svg *{transform-box:fill-box;transform-origin:center}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes bob{to{transform:translateY(-14px) rotate(4deg)}}@keyframes press{0%,60%,100%{transform:none}75%{transform:translateY(22px)}}@keyframes walk{from{transform:translateX(-22px) rotate(-5deg)}to{transform:translateX(22px) rotate(5deg)}}@keyframes pop{from{transform:scale(0)}}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes rise{from{transform:translateY(120px)}}
+</style>
+<main id="app">
+<header id="top"><div id="bars" aria-hidden="true"></div><div id="row"><strong id="who"></strong><button id="play">Pause</button></div></header>
+<div id="reel" tabindex="0" aria-label="Year in review cards"></div>
+<nav id="nav"><div><button id="prev">Back</button><button id="next">Next</button></div><button id="make">Edit cards</button></nav>
+</main>
+
+<style>
+dialog{border:0;padding:0;width:min(680px,100%);max-width:100%;max-height:94%;margin:auto;border-radius:22px;background:#fff;color:#1d1230}
+dialog::backdrop{background:#1d1230cc}
+.in{padding:26px clamp(18px,5vw,36px) 30px;display:grid;gap:16px}
+.in h2{font-size:clamp(26px,5vw,36px)}
+.in h3{font:600 19px var(--b);margin-top:8px}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.q{background:#eee8f8;color:#1d1230}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+textarea,input{width:100%;font:16px/1.45 var(--b);padding:12px;border:2px solid #1d1230;border-radius:12px;background:#fff;color:#1d1230;min-height:46px}
+textarea{resize:vertical}
+label{display:grid;gap:6px;font-weight:600}
+.flag{color:#a80f2c;font-weight:600}
+#fields{display:grid;gap:18px}#fields fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}#fields legend{font-weight:600;padding:0 0 6px}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:10px}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+<div class="in" id="step2">
+<div class="head"><h2 id="dt">Check before you share</h2><button class="q" data-close>Close</button></div>
+<p>Remove company names, client names, colleagues, links and anything private. Empty a card's headline to drop that card.</p>
+<p id="warn" class="flag" role="status"></p>
+<div id="fields"></div>
+<div class="acts"><button id="go">Play my wrap</button></div>
+</div>
+</dialog>
+
+<script id="wrap-data" type="application/json">{"year":2026,"name":"","cards":{"line":["Your year goes here",""]}}</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DATA=JSON.parse($('wrap-data').textContent),YEAR=DATA.year,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rays=(n,r,c)=>Array.from({length:n},(_,i)=>`<path d="M200 200L${200+r*Math.cos(i*6.2832/n)} ${200+r*Math.sin(i*6.2832/n)}L${200+r*Math.cos((i+.5)*6.2832/n)} ${200+r*Math.sin((i+.5)*6.2832/n)}Z" fill="${c}"/>`).join('');
+const bubble=(x,y,w,c,d)=>`<g class="pop" style="animation-delay:${d}s"><path d="M${x+22} ${y}h${w-44}a22 22 0 0 1 22 22v30a22 22 0 0 1-22 22H${x+52}l-28 26 4-26h-6a22 22 0 0 1-22-22V${y+22}a22 22 0 0 1 22-22z" fill="${c}"/><path d="M${x+26} ${y+28}h${w-60}M${x+26} ${y+48}h${(w-60)*.6}" stroke="#1d1230" stroke-width="7" stroke-linecap="round"/></g>`;
+const CARDS=[
+{k:'line',l:'My year in one line',bg:'#ff5a36',fg:'#1d1230',art:`<g class="spin">${rays(14,230,'#ffb8d2')}</g><circle cx="200" cy="200" r="118" fill="#1d1230"/><text x="200" y="196" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="800" font-size="78" fill="#fff">${String(YEAR).slice(0,2)}</text><text x="200" y="262" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="800" font-size="78" fill="#ffd23f">${String(YEAR).slice(2)}</text>`},
+{k:'build',l:'Boldest build',bg:'#b9a2ff',fg:'#1d1230',art:`<path d="M-60 300C10 380 60 330 60 270S70 200 110 200" fill="none" stroke="#1d1230" stroke-width="16" stroke-linecap="round"/><g class="walk"><path d="M168 176h44M168 224h44" stroke="#1d1230" stroke-width="13" stroke-linecap="round"/><path d="M100 160q0-14 14-14h44q14 0 14 14v80q0 14-14 14h-44q-14 0-14-14z" fill="#ff5a36"/><path d="M100 212h72v28q0 14-14 14h-44q-14 0-14-14z" fill="#d43c1b"/></g><path d="M240 96v210a75 28 0 0 0 150 0V96z" fill="#3d5cff"/><path d="M315 124a75 28 0 0 0 75-28v210a75 28 0 0 1-75 28z" fill="#1f35b8"/><ellipse cx="315" cy="96" rx="75" ry="28" fill="#8fd3ff"/><path d="M240 166a75 28 0 0 0 150 0M240 236a75 28 0 0 0 150 0" fill="none" stroke="#1d1230" stroke-width="8"/><g class="pop" style="animation-delay:.6s"><path d="M250 40l-14-34M300 30V-8M350 40l16-34" stroke="#ffd23f" stroke-width="13" stroke-linecap="round"/></g>`},
+{k:'save',l:'Best save',bg:'#ffd23f',fg:'#1d1230',art:`<ellipse cx="200" cy="352" rx="150" ry="16" fill="#e0ac12"/><g class="walk"><path d="M130 180l-58-32M124 226H56M132 272l-56 36M270 180l58-32M276 226h68M268 272l56 36" stroke="#1d1230" stroke-width="13" stroke-linecap="round"/><path d="M172 104l-24-42M228 104l24-42" stroke="#1d1230" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="128" r="48" fill="#1d1230"/><circle cx="182" cy="116" r="9" fill="#fff"/><circle cx="218" cy="116" r="9" fill="#fff"/><ellipse cx="200" cy="230" rx="84" ry="98" fill="#e8264f"/><path d="M200 132a84 98 0 0 1 0 196z" fill="#b9123a"/><path d="M200 134v192" stroke="#1d1230" stroke-width="8"/><circle cx="160" cy="196" r="15" fill="#1d1230"/><circle cx="162" cy="262" r="19" fill="#1d1230"/><circle cx="240" cy="196" r="15" fill="#1d1230"/><circle cx="238" cy="262" r="19" fill="#1d1230"/></g><g class="pop" style="animation-delay:.8s"><circle cx="200" cy="210" r="168" fill="none" stroke="#1d1230" stroke-width="16"/><path d="M82 330L318 92" stroke="#1d1230" stroke-width="16"/></g>`},
+{k:'silly',l:'Hall of shame',bg:'#3d5cff',fg:'#fff',art:`<path d="M0 310q50-26 100 0t100 0 100 0 100 0v90H0z" fill="#1f35b8"/><g class="bob"><path d="M96 238q-14-42 30-34 50 10 84-6 14-6 20-22a70 70 0 1 1 100 14q26 44-2 84-26 40-92 40-122 0-140-76z" fill="#ffd23f"/><path d="M104 262q40 50 118 48 74-2 108-46-8 50-54 62-28 6-60 4-88-4-112-68z" fill="#e9a90f"/><path d="M340 122l54 12q-8 26-52 22z" fill="#ff5a36"/><circle cx="302" cy="116" r="11" fill="#1d1230"/><circle cx="306" cy="112" r="4" fill="#fff"/><path d="M160 240q40 30 82-6" fill="none" stroke="#e9a90f" stroke-width="12" stroke-linecap="round"/></g><text class="pop" style="animation-delay:.6s" x="110" y="150" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="800" font-size="150" fill="#ffb8d2">?</text>`},
+{k:'rage',l:'Rage moment',bg:'#e8264f',fg:'#fff',art:`<path class="bob" d="M200 10q70 70 44 122 44-14 46-56 70 88 30 170H80Q34 150 116 92q-6 46 28 56 0-88 56-138z" fill="#ffd23f"/><path d="M50 250h300l24 100a20 20 0 0 1-20 26H46a20 20 0 0 1-20-26z" fill="#7d0a28"/><g class="press"><path d="M66 190h268l28 128H38z" fill="#d9d3e6"/><rect x="66" y="172" width="268" height="118" rx="20" fill="#fff"/><text x="200" y="246" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="800" font-size="40" fill="#1d1230">CAPS</text></g>`},
+{k:'battle',l:'Longest battle',bg:'#ffb8d2',fg:'#1d1230',art:`<path class="draw" pathLength="1" d="M20 330C90 330 150 270 130 190S30 110 50 200s140 140 190 50S190 60 150 130s80 190 160 110S330 40 262 88s0 160 112 60" fill="none" stroke="#e8264f" stroke-width="24" stroke-linecap="round"/><circle cx="20" cy="330" r="22" fill="#1d1230"/><g class="pop" style="animation-delay:2.6s"><path d="M374 160V36" stroke="#1d1230" stroke-width="12" stroke-linecap="round"/><path d="M368 36L286 62l82 30z" fill="#3d5cff"/></g>`},
+{k:'claude',l:"Claude's worst moment",bg:'#2b1055',fg:'#fff',art:bubble(20,20,250,'#ffb8d2',.1)+bubble(120,140,260,'#ffd23f',.6)+bubble(30,262,220,'#ff5a36',1.1)},
+{k:'type',l:'My developer type',bg:'#ff9a1f',fg:'#1d1230',art:`<path d="M140 230l-44 160 62-26 34 44 30-150zM260 230l44 160-62-26-34 44-30-150z" fill="#3d5cff"/><g class="spin">${Array.from({length:12},(_,i)=>`<circle cx="${200+118*Math.cos(i*.5236)}" cy="${170+118*Math.sin(i*.5236)}" r="36" fill="#e8264f"/>`).join('')}</g><circle cx="200" cy="170" r="112" fill="#ffd23f"/><circle cx="200" cy="170" r="92" fill="#fff"/><path class="pop" style="animation-delay:.4s" d="M160 130l-42 40 42 40M240 130l42 40-42 40M216 116l-32 108" fill="none" stroke="#1d1230" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`},
+{k:'tip',l:'One honest tip for next year',bg:'#8fd3ff',fg:'#1d1230',art:`<circle class="rise" cx="200" cy="210" r="112" fill="#ffd23f"/><path d="M-60 300Q70 190 200 270t260 0v150H-60z" fill="#3d5cff"/><path d="M-60 350q140-70 260-20t260-10v100H-60z" fill="#2b1055"/><path d="M178 420q60-40 10-84 40 40 60 84z" fill="#ffb8d2"/>`}
+];
+const EX={name:DATA.name,cards:DATA.cards};
+const RISK=[[/\S+@\S+\.\w+/,'an email address'],[/https?:\/\/|www\./i,'a link'],[/\b\d{1,3}(\.\d{1,3}){3}\b/,'an IP address'],[/[A-Za-z]:\\|\/(home|users|var)\//i,'a file path'],[/\b(?=\w*\d)(?=\w*[A-Za-z])\w{20,}\b/,'something like a key'],[/\b(password|secret|token|api key)\b/i,'a mention of credentials'],[/\d[\d\s-]{8,}\d/,'a long number']];
+let W=EX,idx=0,t=0,playing=!still,last=0,list=[],dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}};
+const clip=(s,n)=>typeof s==='string'?s.trim().slice(0,n):'';
+function norm(o){const c={};for(const {k} of CARDS){const v=o?.cards?.[k],a=Array.isArray(v)?v:[v?.big,v?.small];if(clip(a[0],140))c[k]=[clip(a[0],140),clip(a[1],260)]}return{name:clip(o?.name,30),cards:c}}
+function lines(c,s,w){const o=[];let l='';for(const x of s.split(/\s+/)){const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){o.push(l);l=x}else l=n}return l?[...o,l]:o}
+async function poster(w){
+ try{await Promise.all([document.fonts.load('800 60px Anybody'),document.fonts.load('600 30px "Instrument Sans"')])}catch{}
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');
+ const box=(col,y,h)=>{c.fillStyle=col;c.fillRect(0,y,1080,h)};
+ const fit=(s,max,min,wd,ht)=>{let z=max,l;do{c.font=`800 ${z}px Anybody,"Arial Black",sans-serif`;l=lines(c,s,wd);if(l.length*z*1.1<=ht&&l.every(q=>c.measureText(q).width<=wd))break;z-=2}while(z>min);return[l,z]};
+ const put=(s,x,y,max,wd,ht)=>{const[l,z]=fit(s,max,20,wd,ht);l.forEach((q,i)=>c.fillText(q,x,y+z*(.85+i*1.1)))};
+ box('#ff9a1f',0,560);c.save();c.beginPath();c.rect(0,0,1080,560);c.clip();c.fillStyle='#ffd23f';for(let i=0;i<16;i++){c.beginPath();c.moveTo(1000,40);c.arc(1000,40,520,i*.3927,i*.3927+.196);c.fill()}c.restore();
+ c.fillStyle='#1d1230';c.font='600 34px "Instrument Sans",sans-serif';c.fillText((w.name?w.name+'’s ':'My ')+YEAR+' AI wrap',64,96);
+ put(w.cards.type?.[0]||w.cards.line?.[0]||'What a year',64,150,120,900,370);
+ const pick=['build','silly','claude','rage','save','battle','line','tip'].filter(k=>w.cards[k]).slice(0,3),h=226;
+ pick.forEach((k,i)=>{const d=CARDS.find(q=>q.k===k),y=560+i*h;box(d.bg,y,h);c.fillStyle=d.fg;c.font='600 28px "Instrument Sans",sans-serif';c.fillText(d.l,64,y+54);put(w.cards[k][0],64,y+78,46,950,120)});
+ const y=560+pick.length*h;box('#1d1230',y,1350-y);c.fillStyle='#fff';c.font='600 30px "Instrument Sans",sans-serif';c.fillText('Real moments. No made-up stats.',64,1350-46);
+ return cv}
+let cvs=null;
+async function render(){
+ list=CARDS.filter(c=>W.cards[c.k]);idx=0;t=0;
+ $('who').textContent=(W.name?W.name+'’s ':'My ')+YEAR+' AI wrap';
+ $('bars').innerHTML='<i><b></b></i>'.repeat(list.length+1);
+ $('reel').innerHTML=list.map(c=>{const[a,b]=W.cards[c.k];return`<section class="s" style="--bg:${c.bg};--fg:${c.fg}"><div class="art"><svg viewBox="0 0 400 400" aria-hidden="true">${c.art}</svg></div><div class="t"><h3>${c.l}</h3><h2 class="${a.length>60?'l':a.length>28?'m':''}">${esc(a)}</h2>${b?`<p>${esc(b)}</p>`:''}</div></section>`}).join('')+`<section class="s last" style="--bg:#ffb8d2;--fg:#1d1230"><div class="art"><img id="pic" alt="Summary card of this wrap"></div><div class="t"><h2 class="m">That was the year</h2><p id="how">Press and hold the picture, or right-click it, to save and post it.</p><p><button id="save" hidden>Save picture</button></p></div></section>`;
+ $('reel').scrollLeft=0;mark();
+ const w=W,cv=await poster(w);if(w!==W)return;cvs=cv;$('pic').src=cv.toDataURL('image/png');$('save').hidden=!dl}
+function mark(){[...$('reel').children].forEach((s,i)=>s.classList.toggle('on',i===idx));$('top').style.setProperty('--fg',getComputedStyle($('reel').children[idx]).color);$('prev').disabled=!idx;$('next').textContent=idx===list.length?'Replay':'Next';paint()}
+function paint(){[...$('bars').children].forEach((b,i)=>b.firstChild.style.transform=`scaleX(${i<idx?1:i>idx?0:playing&&idx<list.length?t:1})`)}
+function go(i){i=Math.max(0,Math.min(list.length,i));t=0;$('reel').scrollTo({left:i*$('reel').clientWidth,behavior:still?'auto':'smooth'})}
+const fwd=()=>go(idx===list.length?0:idx+1);
+function setPlay(v){playing=v;$('play').textContent=v?'Pause':'Play';paint()}
+function tick(n){const d=Math.min(n-last,100);last=n;if(playing&&!$('dlg').open&&!document.hidden&&idx<list.length&&t<1){t+=d/7000;if(t>=1)go(idx+1);else paint()}requestAnimationFrame(tick)}
+$('reel').addEventListener('scroll',()=>{const i=Math.round($('reel').scrollLeft/$('reel').clientWidth);if(i!==idx&&i<=list.length){idx=i;t=0;mark()}});
+addEventListener('resize',()=>{$('reel').scrollLeft=idx*$('reel').clientWidth});
+$('reel').addEventListener('click',e=>{if(e.target.closest('button,img')||String(getSelection()))return;e.clientX<innerWidth*.3?go(idx-1):idx<list.length&&go(idx+1)});
+$('reel').addEventListener('click',async e=>{if(e.target.id!=='save'||!dl||!cvs)return;cvs.toBlob(async b=>{try{await dl.save({filename:YEAR+'-ai-wrap.png',data:b})}catch{$('how').textContent='That didn’t save. Press and hold the picture, or right-click it, instead.'}})});
+addEventListener('keydown',e=>{if($('dlg').open)return;if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}});
+$('prev').onclick=()=>go(idx-1);$('next').onclick=fwd;$('play').onclick=()=>setPlay(!playing);
+$('make').onclick=()=>{review(W);$('dlg').showModal();$('dlg').scrollTop=0};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('dlg').close());
+function check(){const s=[...$('fields').querySelectorAll('input,textarea')].map(e=>e.value).join('\n'),f=RISK.filter(r=>r[0].test(s)).map(r=>r[1]);$('warn').textContent=f.length?'Look again: this seems to contain '+f.join(', ')+'.':''}
+function review(w){$('fields').innerHTML=`<label>First name (optional)<input id="f-name" maxlength="30" value="${esc(w.name)}"></label>`+CARDS.filter(c=>w.cards[c.k]).map(c=>`<fieldset><legend>${c.l}</legend><input id="f-${c.k}-a" maxlength="140" aria-label="${esc(c.l)}: headline" value="${esc(w.cards[c.k][0])}"><textarea id="f-${c.k}-b" maxlength="260" rows="2" aria-label="${esc(c.l)}: detail">${esc(w.cards[c.k][1])}</textarea></fieldset>`).join('');check()}
+$('fields').addEventListener('input',check);
+$('go').onclick=()=>{const c={};for(const{k}of CARDS)if($(`f-${k}-a`))c[k]=[$(`f-${k}-a`).value,$(`f-${k}-b`).value];const w=norm({name:$('f-name').value,cards:c});if(!Object.keys(w.cards).length){$('warn').textContent='Keep at least one card.';return}W=w;$('dlg').close();render();setPlay(!still)};
+setPlay(playing);render();requestAnimationFrame(n=>{last=n;tick(n)});
+}
+</script>
+</body>
+</html>
