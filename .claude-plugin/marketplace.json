@@ -1,7 +1,7 @@
 {
-  "name": "kanisha-ai-wrap",
+  "name": "ai-year-wrap",
   "description": "A year in review of how you built things with Claude",
-  "owner": { "name": "Kanisha" },
+  "owner": { "name": "ai-year-wrap" },
   "plugins": [
     {
       "name": "ai-wrap",

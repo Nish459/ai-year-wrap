@@ -2,13 +2,13 @@
 
 Your year with Claude as a tap-through story: boldest build, best save, longest battle, and the time Claude got it wrong. Claude finds the moments in your own history, you approve the words, and you get a page and a picture to share.
 
-**See one:** https://YOUR-GITHUB-NAME.github.io/ai-wrap/ (tap **Make mine** there if you don't want to install anything)
+**See one:** https://Nish459.github.io/ai-year-wrap/ (tap **Make mine** there if you don't want to install anything)
 
 ## Claude Code
 
 ```bash
-claude plugin marketplace add YOUR-GITHUB-NAME/ai-wrap
-claude plugin install ai-wrap@kanisha-ai-wrap
+claude plugin marketplace add Nish459/ai-year-wrap
+claude plugin install ai-wrap@ai-year-wrap
 ```
 
 Start a new session and run:
